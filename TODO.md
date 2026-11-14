@@ -1,6 +1,7 @@
  - [ ] finish configuring full desktop environment
- - [ ] Add safebooting
+ - [x] Add safebooting
  - [ ] mkModule allow extra options (afsc nginx)
+ - [ ] kde Connect
  - [x] setup lockscreen
  - [ ] cachix publico cache de nixpkgs
  - [ ] change behavior??

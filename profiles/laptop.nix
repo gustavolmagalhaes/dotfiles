@@ -17,6 +17,7 @@
       prismlauncher.enable = true;
     };
     security = {
+      secureboot.enable = true;
       enable = true;
     };
     networking = {

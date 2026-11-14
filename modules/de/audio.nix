@@ -8,13 +8,22 @@ lib.my.mkModule { inherit config; } "de.audio" "Audio Settings" {
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
+    wireplumber.enable = true;
   };
 
   services.pulseaudio.enable = false;
+
+  hardware.enableAllFirmware = true;
+
+  hardware.firmware = with pkgs; [
+    sof-firmware
+    alsa-firmware
+  ];
 
   hm.home.packages = with pkgs; [
     pavucontrol
     pwvucontrol
     pulseaudio
+    alsa-utils
   ];
 }

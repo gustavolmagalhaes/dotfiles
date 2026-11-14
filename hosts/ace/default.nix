@@ -40,16 +40,6 @@
   # boot.loader.systemd-boot.enable = true;
   # boot.loader.efi.canTouchEfiVariables = true;
 
-  # Audio
-  services.pipewire.enable = true;
-  services.pulseaudio.enable = false;
-  security.rtkit.enable = true;
-  services.pipewire.alsa.enable = true;
-  services.pipewire.alsa.support32Bit = true;
-  services.pipewire.pulse.enable = true;
-
-  services.gvfs.enable = true;
-
   # Networking
   networking.networkmanager.enable = true;
 
@@ -86,14 +76,14 @@
         name = "eDP-1"; # 1920x1200
         primary = true;
         position = {
-          x = 0;
-          y = 0;
+          x = 176;
+          y = 1080;
         };
       }
       {
         name = "HDMI-A-1";
         position = {
-          x = 1536;
+          x = 0;
           y = 0;
         };
       }

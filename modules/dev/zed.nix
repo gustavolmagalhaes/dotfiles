@@ -1,12 +1,6 @@
-{ lib, config, pkgs, ... }: let
-  cfg = config.modules.dev.zed;
-in {
-
-  options.modules.dev.zed.enable = lib.mkEnableOption "Development Environment LEIC";
-
-  config = lib.mkIf cfg.enable {
-    hm.home.packages = with pkgs; [
-      zed-editor
-    ];
-  };
+{lib, config, pkgs, ...}:
+lib.mkModule {inherit config;} "dev.zed" "Zed" {
+  hm.home.packages = with pkgs; [
+    zed-editor
+  ];
 }
