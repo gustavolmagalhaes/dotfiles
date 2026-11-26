@@ -6,7 +6,7 @@ let
   host_ace = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPLW+ouf9A/n/q+w0E2jAOaSzTmwhloO/LhP8pG6AOIN root@ace";
   host_ten = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDsJWALeAxvMKnWognYD72W3OMnjOi3QJHu7NxVlKbGy root@ten";
   host_king = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHruib6bDBrELCUfrIuf9Fs4leLh5tWvc7pFiWn/Mar0 root@king";
-
+  host_queen = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII2CRxh74mUBX91H4RGGC6Cl/Ys9WVU0FwEet9S02NK7 root@queen";
 
   backup = "age1qsdc0wv3ly375ezlxqz8qxltutwdq6eakpwv9wzrrvhvnul7d30sum9vz4";
 
@@ -56,8 +56,12 @@ mkSecrets [
     "tunnelCredentials"
   ])
 
-  (mkSystem "king" [ host_king ] [
+  (mkSystem "king" [ host_king ace ] [
     "wireguardPrivateKey"
+  ])
+
+  (mkSystem "queen" [ host_queen ace ] [
+
   ])
 ] // {
   "baikal_password.age".publicKeys = usersAndSystems;

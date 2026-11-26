@@ -52,6 +52,7 @@
         interfaces.wg0 = {
           ips = [ "10.67.67.67/24" ];
           privateKeySecret = secrets.ace.wireguardPrivateKey;
+          dns = ["10.67.67.1"];
           peers = [
             {
               publicKey = lib.my.wgKeys.king;

@@ -1,5 +1,6 @@
 {lib,...}:let
   inherit (lib.my)
+    homelab
     ports;
 in {
   services.blocky = {
@@ -8,6 +9,7 @@ in {
       ports.dns = ports.dns;
       upstreams.groups.default = [
         "https://one.one.one.one/dns-query"
+        "https://dns.quad9.net/dns-query"
       ];
       bootstrapDns = {
         upstream = "https://one.one.one.one/dns-query";
@@ -18,6 +20,14 @@ in {
           "https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts"
         ];
         clientGroupsBlock.default = [ "ads" ];
+      };
+      caching = {
+        minTime = "5m";
+        maxTime = "30m";
+        prefetching=true;
+      };
+      customDNS.mapping = {
+        "lan" = homelab.queen;
       };
     };
   };

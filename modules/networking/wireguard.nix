@@ -1,5 +1,5 @@
 # Configuration for a wireguard client
-{lib,config,...}:let
+{lib,config,pkgs,...}:let
   inherit (lib)
     mkOption
     types
@@ -61,6 +61,12 @@
           default = null;
           description = "The local UDP port to listen on. Defaults to a random port.";
         };
+        dns = mkOption {
+          type = types.listOf types.str;
+          default = [ ];
+          example = [ "10.10.0.1" ];
+          description = "DNS servers to use while this interface is up. Requires systemd-resolved.";
+        };
         peers = mkOption {
           type = types.listOf peerType;
           default = [ ];
@@ -77,6 +83,8 @@
     privateKeyFile = config.age.secrets."wg-${name}".path;
   } // lib.optionalAttrs (iface.listenPort != null) {
     inherit (iface) listenPort;
+  } // lib.optionalAttrs (iface.dns != [ ]) {
+    postSetup = "${pkgs.systemd}/bin/resolvectl dns ${name} ${lib.concatStringsSep " " iface.dns}";
   };
 in lib.my.mkModule { inherit config; } "networking.wireguard" "Wireguard client" {
   extraOptions = {
@@ -93,4 +101,6 @@ in lib.my.mkModule { inherit config; } "networking.wireguard" "Wireguard client"
   ) cfg.interfaces;
 
   networking.wireguard.interfaces = lib.mapAttrs mkInterface cfg.interfaces;
+
+  services.resolved.enable = true;
 }

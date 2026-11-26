@@ -1,7 +1,7 @@
 # Default SSH key decrypted by agenix and target SSH user
 ssh_key := "/run/agenix/homelabSshKey"
 ssh_opts := "-i " + ssh_key + " -o IdentitiesOnly=yes"
-servers := "ten king"
+servers := "ten king queen"
 
 # List available recipes
 default:
@@ -52,6 +52,9 @@ reboot-all user="gus":
         echo "==> Rebooting $host..."; \
         ssh {{ssh_opts}} {{user}}@$host -t sudo reboot; \
     done
+
+build-lxc host:
+    nix build .#nixosConfigurations.{{host}}.config.system.build.tarball
 
 # Update flake.lock inputs
 update:
