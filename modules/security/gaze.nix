@@ -1,5 +1,4 @@
 { lib, config, inputs, pkgs, ... }:let
-  ir_camera_path = "/dev/video2";
   inherit (lib) mkOption types;
 in lib.my.mkModule { inherit config; } "security.gaze" "gaze security" {
 

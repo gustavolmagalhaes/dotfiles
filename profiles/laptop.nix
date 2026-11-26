@@ -6,6 +6,9 @@
     ssh.homelab
   ];
 
+  # Home Manager is opt-in; servers simply don't set this.
+  my.homeManager.enable = true;
+
   modules = {
     hardware = {
       bluetooth.enable = true;

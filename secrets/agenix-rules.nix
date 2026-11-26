@@ -28,7 +28,6 @@ let
         {
           name = "${filePrefix}${file}.age";
           value = {
-            # always have yubikeys as backup
             publicKeys = publicKeys;
           };
         }

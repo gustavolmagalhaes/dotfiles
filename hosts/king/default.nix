@@ -7,8 +7,9 @@
     disko.server
 
     server.static_ip
+    server.shell
 
-    # Shell
+    # Ssh
     services.ssh
   ];
 

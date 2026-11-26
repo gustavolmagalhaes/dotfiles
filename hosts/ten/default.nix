@@ -7,17 +7,17 @@
     disko.server
 
     server.static_ip
-
+    server.shell
 
     # Shell
     services.ssh
   ];
 
-  age.secrets.tenCloudflaredTunnelCredentials.file = secrets.tenCloudflaredTunnelCredentials;
+  age.secrets.tunnelCredentials.file = secrets.ten.tunnelCredentials;
 
   modules.services.cloudflared = {
     enable = true;
-    credentialsFile = config.age.secrets.tenCloudflaredTunnelCredentials.path;
+    credentialsFile = config.age.secrets.tunnelCredentials.path;
   };
 
   my.networking.wiredInterface = "ens18";

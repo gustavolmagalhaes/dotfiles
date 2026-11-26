@@ -1,6 +1,6 @@
 { ... }:
 {
-  keys = {
+  sshKeys = {
     ist = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIP5pLCCmr3klvc+OBwHMlOMfaIqtBxk9ac5VdD59Fc+2 gustavo.magalhaes@ist";
     homelab = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAm5YUq9WNKaWu8UzIG8YLrf+XjFF+qcYhA10URiUN+F gus";
   };

@@ -1,9 +1,11 @@
 # OpenSSH server configuration
-{ lib, ... }:
+{ lib, pkgs, ... }:
 let
-  sshKeys = [ lib.my.keys.homelab ];
+  sshKeys = [ lib.my.sshKeys.homelab ];
 in
 {
+  environment.systemPackages = [pkgs.ghostty.terminfo];
+
   services.openssh = {
     enable = true;
     authorizedKeysFiles = lib.mkForce [ "/etc/ssh/authorized_keys.d/%u" ];

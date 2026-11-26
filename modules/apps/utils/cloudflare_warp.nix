@@ -4,5 +4,5 @@ lib.my.mkModule { inherit config; } "apps.utils.cloudflare_warp" "Cloudflare Zer
     cloudflare-warp
   ];
 
-  services.cloudflare-warp.enable = true;
+  # services.cloudflare-warp.enable = true;
 }
