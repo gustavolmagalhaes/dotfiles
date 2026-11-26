@@ -22,22 +22,16 @@
   tecnicoTa = pkgs.writeText "tecnico-tls-auth.pem" (extract "tls-auth");
 in lib.my.mkModule { inherit config; } "networking.ist" "networking settings for ist" {
 
-  age.secrets.ist-secrets-env.file = secrets.ist-secrets-env;
+  age.secrets.istSecretsEnv.file = secrets.istSecretsEnv;
 
   networking.networkmanager.plugins = with pkgs; [
-    # networkmanager-iodine
-    # networkmanager-libreswan
-    # networkmanager-l2tp
-    # networkmanager-openconnect
     networkmanager-openvpn
-    # networkmanager-sstp
-    # networkmanager-strongswan
   ];
 
 
   networking.networkmanager.ensureProfiles = {
     environmentFiles = [
-      config.age.secrets.ist-secrets-env.path
+      config.age.secrets.istSecretsEnv.path
     ];
 
     profiles = {
@@ -100,11 +94,4 @@ in lib.my.mkModule { inherit config; } "networking.ist" "networking settings for
       };
     };
   };
-
-  # environment.etc.${certPath}.source = pkgs.fetchurl {
-  #   url = "https://si.tecnico.ulisboa.pt/configuracoes/cacert.crt";
-  #   sha256 = "1yj2liyccwg6srxjzxfbk67wmkqdwxcx78khfi64ds8rgvs3n6hp";
-  # };
-
-
 }

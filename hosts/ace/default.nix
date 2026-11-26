@@ -1,5 +1,5 @@
 # Host configuration for ace
-{ profiles, inputs, lib, ... }:
+{ profiles, pkgs, ... }:
 {
 
   imports = [
@@ -7,38 +7,25 @@
 
 
 
-    # Desktop environment
-    # graphical.niri      # pulls ghostty, fuzzel, noctalia automatically
-
-    # Browsers
-    # graphical.zen
-
-    # Extra graphical tools
-    # graphical.nwg-displays
-    # graphical.seahorse
-    profiles.graphical.alacritty
-
     # Shell
     profiles.shell.essential
-
-    # Development
   ];
 
   # Bootloader
   #
-  boot.loader = {
-    efi.canTouchEfiVariables = true;
-
-    systemd-boot.enable = lib.mkForce false;
-
-  };
-  boot.lanzaboote = {
-    enable = true;
-    pkiBundle = "/var/lib/sbctl";
-  };
+  # boot.loader = {
+  #   efi.canTouchEfiVariables = true;
+  #   systemd-boot.enable = lib.mkForce false;
+  # };
+  # boot.lanzaboote = {
+  #   enable = true;
+  #   pkiBundle = "/var/lib/sbctl";
+  # };
 
   # boot.loader.systemd-boot.enable = true;
   # boot.loader.efi.canTouchEfiVariables = true;
+  #
+  boot.kernelPackages = pkgs.linuxPackages_latest;
 
   # Networking
   networking.networkmanager.enable = true;
@@ -62,6 +49,7 @@
   services.xserver.xkb = {
     layout = "pt";
     variant = "";
+    options = "caps:ctrl_modifier";
   };
   console.keyMap = "pt-latin1";
 

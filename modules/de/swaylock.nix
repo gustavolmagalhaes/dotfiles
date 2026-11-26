@@ -7,9 +7,9 @@ lib.my.mkModule { inherit config; } "de.swaylock" "Lock Screen"  {
   hm.programs.swaylock = {
     enable = true;
     settings = {
-      font-size = 24;
-      indicator-idle-visible = true;
-      indicator-radius = 50;
+      font-size = 20;
+      indicator-idle-visible = false;
+      indicator-radius = 30;
       show-failed-attempts = true;
       ignore-empty-password = false;
     }

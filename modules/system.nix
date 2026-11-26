@@ -11,7 +11,6 @@
     neovim
     wget
     git
-    wl-clipboard
   ];
 
   environment.shellAliases = {

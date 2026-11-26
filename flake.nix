@@ -11,6 +11,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    opengym = {
+      # url = "github:DuarteSantos8/openGym?dir=contrib/nix";
+      url = "git+file:///home/gus/Projects/openGym?dir=contrib/nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     zen-browser = {
       url = "github:0xc000022070/zen-browser-flake";
       inputs = {
@@ -29,9 +35,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # noctalia = {
-    #   url = "github:noctalia-dev/noctalia/cachix";
-    # };
+    chroncal = {
+      url = "github:DouglasdeMoura/chroncal";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     agenix = {
       url = "github:ryantm/agenix/main";
@@ -42,15 +49,11 @@
       url = "github:GunduLabs/gaze/v0.5.1";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
-  };
 
-  nixConfig = {
-    extra-substituters = [
-      "https://noctalia.cachix.org"
-    ];
-    extra-trusted-public-keys = [
-      "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
-    ];
+    disko = {
+      url = "github:nix-community/disko";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -98,6 +101,7 @@
       extraPackages = { system, ... }:{
         agenix = inputs.agenix.packages.${system}.default;
         spicetify = inputs.spicetify-nix.legacyPackages.${system};
+        chroncal = inputs.chroncal.packages.${system}.default;
         gaze = inputs.gaze.packages.${system}.default (old: {
           buildInputs = (old.buildInputs or []) ++ [
             inputs.nixpkgs.legacyPackages.${system}.zstd
@@ -119,16 +123,15 @@
       nixosConfigurations = mkHosts ./hosts {
         inherit extraArgs overlays;
         extraModules = [
-          inputs.home-manager.nixosModules.home-manager
-          {
-            home-manager = {
-              useGlobalPkgs = true;
-              useUserPackages = true;
-              backupFileExtension = "backup";
-              extraSpecialArgs = { inherit inputs; } // extraArgs;
-            };
-          }
-          inputs.lanzaboote.nixosModules.lanzaboote
+          # inputs.home-manager.nixosModules.home-manager
+          # {
+          #   home-manager = {
+          #     useGlobalPkgs = true;
+          #     useUserPackages = true;
+          #     backupFileExtension = "backup";
+          #     extraSpecialArgs = { inherit inputs; } // extraArgs;
+          #   };
+          # }
         ];
       };
       profiles = mkProfiles ./profiles;

@@ -11,5 +11,6 @@
     pciutils
     usbutils
     zed-editor
+    just
   ];
 }

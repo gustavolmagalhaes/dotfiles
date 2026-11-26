@@ -1,22 +1,19 @@
-{lib,config,configDir,...}:
-lib.my.mkModule { inherit config; } "networking.homelab" "connect to homelab networking" {
+{lib,config,configDir,...}:let
+  # lib.my.homelab is `{ <hostname> = <ip>; }`; networking.hosts wants
+  # `{ <ip> = [ <hostname> ... ]; }`, so invert it.
+  hosts = lib.mapAttrsToList (name: ip: { inherit ip name; }) lib.my.homelab;
+
+  hostsByIp = lib.foldl' (
+    acc: { ip, name }: acc // { ${ip} = (acc.${ip} or [ ]) ++ [ name ]; }
+  ) { } hosts;
+in lib.my.mkModule { inherit config; } "networking.homelab" "connect to homelab networking" {
 
   security.pki.certificateFiles = [
     "${configDir}/certs/viper.lan.crt"
   ];
+
+  networking.hosts = hostsByIp;
+
   # environment.etc."ssl/certs/viper.lan.crt".source = configDir + /certs/viper.lan.crt;
-#   networking.wirguard.interfaces.wg-home = {
-#     ips = [""]
-#
-#     privateKeyFile =
-#           config.age.secrets.wg-home.path;
-#
-#     peers = [{
-#       publicKey = "SERVER_PUBLIC_KEY";
-#       endpoint = "vpn.magellanwolf.win:51820";
-#       allowedIPs = [ "10.10.0.0/24" ];
-#       persistentKeepalive = 25;
-#     }];
-#   }
 
 }

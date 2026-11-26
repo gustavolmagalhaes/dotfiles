@@ -1,18 +1,23 @@
  - [ ] finish configuring full desktop environment
  - [x] Add safebooting
- - [ ] mkModule allow extra options (afsc nginx)
- - [ ] kde Connect
+ - [ ] Add tasks
+ - [x] mkModule allow extra options (afsc nginx)
+ - [x] kde Connect
  - [x] setup lockscreen
  - [ ] cachix publico cache de nixpkgs
  - [ ] change behavior??
  - [x] fix agenix and ikhal
- - setup wireguard
- - setup audio (speaker not working)
+ - [ ] setup wireguard
+ - [x] setup audio (speaker not working)
  - [x] Change zen to be dark mode
  - [ ] configure zen declaratively [](https://github.com/afsc19/nixos-config/blob/56b55615967e0728fd7f98f722e6fbcc3b151166/modules/graphical/browser/zen.nix)
- - fix waybar
- - restic??
- - check config on modules
- - fingerprint
- - Check out diogotcorreia's lib.my.mkTui
- - https://github.com/ang3lo-azevedo/dotfiles/blob/d3c4ae3579cc0a126ec32565de00fbba398a7ed3/modules/home-manager/utilities/auteticacaogovpt.nix
+ - [x] add cpu to waybar
+ - [ ] change services to nixos
+ - [ ] restic??
+ - [x] check config on modules
+ - [x] fingerprint
+ - [x] Check out diogotcorreia's lib.my.mkTui
+ - [ ] https://github.com/ang3lo-azevedo/dotfiles/blob/d3c4ae3579cc0a126ec32565de00fbba398a7ed3/modules/home-manager/utilities/auteticacaogovpt.nix
+ - [ ] qalculate
+ - [ ] direnv
+ - [x] timewarrior (diogotcorreia's waybar)

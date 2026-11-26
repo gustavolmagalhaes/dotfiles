@@ -5,7 +5,6 @@ let
     isAttrs
     isList
     mapAttrsToList
-    removeAttrs
     ;
 
   format = pkgs.my.kdl { version = 1; };
@@ -47,6 +46,7 @@ let
         xkb = {
           layout = "pt";
           variant = ""; # mayber pt-latin1
+          options = "caps:ctrl_modifier";
         };
       };
       touchpad = {
@@ -85,7 +85,7 @@ let
       };
 
       focus-ring = {
-        width = 2;
+        width = 1.5;
 
         active-color = lib.my.colors.lightblue;
         inactive-color = lib.my.colors.lightgrey;

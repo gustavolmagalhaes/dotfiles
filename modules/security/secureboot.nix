@@ -1,8 +1,12 @@
 
 
 ### Please don't enable this without knowing what you are doing
-{ lib, config, ... }:
+{ lib, config, inputs, ... }:
 lib.my.mkModule { inherit config; } "security.secureboot" "Secret Management" {
+
+  imports = [
+    inputs.lanzaboote.nixosModules.lanzaboote
+  ];
 
   boot.loader = {
     efi.canTouchEfiVariables = true;

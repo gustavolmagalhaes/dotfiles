@@ -77,7 +77,7 @@ in lib.my.mkModule { inherit config; } "apps.utils.khal" "KHAL" {
       # Use full path to khal if possible, or assume it's in PATH from home-manager
       export PATH="$PATH:${pkgs.khal}/bin:${pkgs.coreutils}/bin:${pkgs.gnugrep}/bin:${pkgs.libnotify}/bin"
 
-      events=$(khal list now 15m --notstarted --format "{start-time}|{title}" 2>/dev/null)
+      events=$(khal list now 45m --notstarted --format "{start-time}|{title}" 2>/dev/null)
 
       if [[ -n "$events" && "$events" != *"No events"* ]]; then
           while IFS= read -r line; do

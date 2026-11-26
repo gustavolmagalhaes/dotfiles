@@ -1,6 +1,6 @@
 # Git version control
-{ userFullName, ... }:
-{
+{ lib, config, userFullName, ... }:
+lib.my.mkModule {inherit config; } "shell.git" "git" {
   hm.programs.git = {
     enable = true;
     settings.user = {

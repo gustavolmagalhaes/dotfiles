@@ -25,7 +25,7 @@
     enableZshIntegration = true;
     settings = {
       add_newline = true;
-      format = "$directory$git_branch$git_status$cmd_duration$line_break$character";
+      format = "$hostname$directory$git_branch$git_status$cmd_duration$line_break$character";
 
       character = {
         success_symbol = "[❯](bold green)";
@@ -61,6 +61,7 @@
 
       hostname = {
         ssh_only = true;
+        trim_at = "";
         format = "[$hostname](bold blue) ";
         disabled = false;
       };

@@ -1,6 +1,15 @@
 { lib, config, inputs, pkgs, ... }:let
   ir_camera_path = "/dev/video2";
+  inherit (lib) mkOption types;
 in lib.my.mkModule { inherit config; } "security.gaze" "gaze security" {
+
+  extraOptions = {
+    ir_camera_path = mkOption {
+          description = "Path to IR camera if you have it for gaze facial authentication";
+          default = "";
+          type = types.str;
+        };
+  };
 
   imports = [
     inputs.gaze.nixosModules.default
@@ -17,7 +26,7 @@ in lib.my.mkModule { inherit config; } "security.gaze" "gaze security" {
     settings = {
       cameras = {
         rgb = "primary";
-        ir = ir_camera_path;
+        ir = config.modules.security.gaze.ir_camera_path;
         ir_frame_width = 400;
         ir_frame_height = 360;
         emitter_enabled = true;

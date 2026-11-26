@@ -1,11 +1,73 @@
 let
+
+
   ace = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFJV2u1tNpNISA0cxOZkKm4HS/FHlNmNL5TydjyIzIcp gus@ace";
 
-  users = [ace];
+  host_ace = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPLW+ouf9A/n/q+w0E2jAOaSzTmwhloO/LhP8pG6AOIN root@ace";
+  host_ten = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDsJWALeAxvMKnWognYD72W3OMnjOi3QJHu7NxVlKbGy root@ten";
+  host_king = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHruib6bDBrELCUfrIuf9Fs4leLh5tWvc7pFiWn/Mar0 root@king";
 
 
-  # usersAndSystems = users ++ systems;
-in {
-  "baikal_password.age".publicKeys = users;
-  "ist-secrets-env.age".publicKeys = users;
+  backup = "age1qsdc0wv3ly375ezlxqz8qxltutwdq6eakpwv9wzrrvhvnul7d30sum9vz4";
+
+  users = [
+    ace
+  ];
+
+  systems = [ host_ace host_ten ];
+
+  mkSystem =
+    dir: publicKeys: files:
+    builtins.foldl' (
+      acc: file:
+      let
+        filePrefix = if dir == null then "" else "${dir}/";
+      in
+      acc
+      ++ [
+        {
+          name = "${filePrefix}${file}.age";
+          value = {
+            # always have yubikeys as backup
+            publicKeys = publicKeys;
+          };
+        }
+      ]
+    ) [ ] files;
+
+  flatten = list: builtins.foldl' (acc: system: acc ++ system) [ ] list;
+  mkSecrets = systems: builtins.listToAttrs (flatten systems);
+
+
+  usersAndSystems = users ++ systems ++ [backup];
+in
+mkSecrets [
+  (mkSystem "ace" usersAndSystems [
+    "baikalEnvironment"
+    "istCalendarEnv"
+    "istSecretsEnv"
+    "wireguardPrivateKey"
+  ])
+
+  (mkSystem null usersAndSystems [
+    "homelabSshKey"
+  ])
+
+  (mkSystem "ten" usersAndSystems [
+    "tunnelCredentials"
+  ])
+
+  (mkSystem "king" [ host_king ] [
+    "wireguardPrivateKey"
+  ])
+] // {
+  "baikal_password.age".publicKeys = usersAndSystems;
+  "claudeapi.age".publicKeys = usersAndSystems;
+  "baikalEnvironment.age".publicKeys = usersAndSystems;
+  "ist-secrets-env.age".publicKeys = usersAndSystems;
+  "istCalendarEnv.age".publicKeys = usersAndSystems;
+  "istSecretsEnv.age".publicKeys = usersAndSystems;
+  "istSshKey.age".publicKeys = usersAndSystems;
+  "homelabSshKey.age".publicKeys = usersAndSystems;
+  "tenCloudflaredTunnelCredentials.age".publicKeys = usersAndSystems;
 }

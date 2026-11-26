@@ -9,20 +9,25 @@
   userFullName,
   ...
 }:
+
 let
   inherit (lib) mkAliasDefinitions mkOption types;
   mkOpt = type: default: mkOption { inherit type default; };
 in
 {
   options = {
+    my.homeManager.enable = lib.mkEnableOption
+      "Home Manager integration for the primary user";
+
     hm = mkOption {
       type = types.attrs;
-      default = { };
+      default = {};
       description = "Home Manager configuration for the primary user";
     };
+
     usr = mkOption {
       type = types.attrs;
-      default = { };
+      default = {};
       description = "NixOS user configuration for the primary user";
     };
 
@@ -33,7 +38,6 @@ in
   };
 
   config = {
-    home-manager.users.${user} = mkAliasDefinitions options.hm;
     users.users.${user} = mkAliasDefinitions options.usr;
 
     usr = {
@@ -44,11 +48,18 @@ in
         "networkmanager"
         "wheel"
       ];
+      hashedPassword = "$y$j9T$xreN9M6KpS2jamDH.0tPn/$i0TWZqX0OZt5j7A0.TOeSfTol6SmNut6gq2b3VMkyXD";
     };
 
-    hm.home.username = user;
-    hm.home.homeDirectory = config.my.homeDirectory;
-    hm.programs.home-manager.enable = true;
-    hm.home.stateVersion = config.system.stateVersion;
+    home-manager.users.${user} =
+      lib.mkIf config.my.homeManager.enable
+        (mkAliasDefinitions options.hm);
+
+    hm = lib.mkIf config.my.homeManager.enable {
+      home.username = user;
+      home.homeDirectory = config.my.homeDirectory;
+      home.stateVersion = config.system.stateVersion;
+      programs.home-manager.enable = true;
+    };
   };
 }

@@ -8,7 +8,7 @@
 let
   inherit (lib.my) listModulesRecursive' rakeLeaves rakeLeavesWithSuffix;
 
-  mkModule = { config }: name: description: content@{ imports ? [], ...}: #smart fix attribute set pattern matching
+  mkModule = { config }: name: description: content@{ imports ? [], extraOptions ? {}, ...}: #smart fix attribute set pattern matching
     let
       path = lib.splitString "." name;
       fullPath = [ "modules" ] ++ path;
@@ -16,12 +16,14 @@ let
       # Fetches the boolean state of the switch
       cfg = lib.getAttrFromPath fullPath config;
 
-      cleanContent = builtins.removeAttrs content [ "imports" ];
+      cleanContent = removeAttrs content [ "imports" "extraOptions" ];
     in {
       inherit imports;
 
       # Automatically builds the options.modules.hardware.bluetooth.enable tree
-      options = lib.setAttrByPath (fullPath ++ [ "enable" ]) (lib.mkEnableOption description);
+      options = lib.setAttrByPath fullPath(
+        { "enable"  = lib.mkEnableOption description; } // extraOptions
+      );
 
       # Automatically wraps your actual configuration in a mkIf block
       config = lib.mkIf cfg.enable cleanContent;

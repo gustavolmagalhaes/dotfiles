@@ -11,7 +11,8 @@ lib.my.mkModule { inherit config; } "security.agenix" "Secret Management" {
     # age
   ];
 
+  age.identityPaths = [ "/etc/ssh/id_ed25519" ];
 
-  age.identityPaths = [ "/home/${user}/.ssh/id_ed25519" ];
+  # age.identityPaths = [ "/home/${user}/.ssh/id_ed25519" ];
 
 }

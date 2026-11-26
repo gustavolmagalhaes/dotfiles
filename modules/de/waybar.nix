@@ -64,24 +64,36 @@ lib.my.mkModule { inherit config; } "de.waybar" "waybar" {
 
         "custom/timewarrior" = {
           exec = pkgs.writeShellScript "timewarrior-waybar.sh" ''
-            tags=$(${lib.getExe pkgs.timewarrior} get dom.active.tags 2> /dev/null)
-            if [[ "$?" == 0 ]]; then
-              echo "󱦟 $tags"
+            iso_to_hms() {
+                local s="''${1#PT}" h=0 m=0 sec=0
+                [[ $s =~ ([0-9]+)H ]] && h=''${BASH_REMATCH[1]}
+                [[ $s =~ ([0-9]+)M ]] && m=''${BASH_REMATCH[1]}
+                [[ $s =~ ([0-9]+)S ]] && sec=''${BASH_REMATCH[1]}
+                printf "%02d:%02d:%02d\n" "$h" "$m" "$sec"
+            }
+
+            timew="${lib.getExe pkgs.timewarrior}"
+
+            if tags=$($timew get dom.active.tags 2>/dev/null); then
+                dur=$($timew get dom.active.duration 2>/dev/null)
+                formatted_dur=$(iso_to_hms "$dur")
+                # Remove outer brackets if timew outputs ["tag1","tag2"] or leave as-is depending on your timew version
+                echo "󱦟 $tags ($formatted_dur)"
             else
-              echo "󰚭"
+                echo "󰚭"
             fi
           '';
-          interval = 60;
+          interval = 1;
           signal = 1;
         };
 
         memory = {
           format = "󰘚 {used:0.2f}GiB/{total:0.2f}GiB";
-          on-click = lib.my.mkTui "htop";
+          on-click = lib.my.mkTui "btop";
         };
 
         cpu = {
-          format = "󰍛 {icons}";
+          format = "󰍛 {usage}% {icon}";
           format-icons = [
             "▁"
             "▂"
@@ -93,7 +105,7 @@ lib.my.mkModule { inherit config; } "de.waybar" "waybar" {
             "█"
             "█"
           ];
-          on-click = lib.my.mkTui "htop";
+          on-click = lib.my.mkTui "btop";
         };
 
         pulseaudio = {
@@ -112,7 +124,7 @@ lib.my.mkModule { inherit config; } "de.waybar" "waybar" {
               "󰕾"
             ];
           };
-          on-click = lib.my.mkTui "pulsemixer";
+          on-click = lib.my.mkTui "pwvucontrol";
           reverse-scrolling = true;
         };
 
