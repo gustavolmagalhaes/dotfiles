@@ -16,6 +16,17 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
   # boot.kernelPackages = pkgs.linuxPackages_latest;
+  #
+  modules = {
+    networking.nebula = {
+      enable = true;
+      firewall.inbound = [
+        { port = 53; proto= "udp"; host = "any"; }
+        { port = 22; proto = "tcp"; groups = [ lib.my.nebula.adminGroup ]; }
+      ];
+      firewall.allowPinging = true;
+    };
+  };
 
   # Networking
   networking.networkmanager.enable = true;

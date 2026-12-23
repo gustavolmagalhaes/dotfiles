@@ -25,7 +25,6 @@
   # boot.loader.systemd-boot.enable = true;
   # boot.loader.efi.canTouchEfiVariables = true;
   #
-  boot.kernelPackages = pkgs.linuxPackages_latest;
 
   # Networking
   networking.networkmanager.enable = true;
@@ -77,13 +76,6 @@
       }
     ];
   };
-
-#   age.identityPaths = ["/home/gus/.ssh/id_ed25519"];
-#
-#   age.secrets.baikal_password = {
-#     file = ../../secrets/baikal_password.age; # Adjust path to your secrets directory
-#     owner = "gus";
-#   };
 
   system.stateVersion = "26.05";
 }

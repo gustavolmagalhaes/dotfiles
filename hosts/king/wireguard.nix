@@ -11,7 +11,7 @@ in {
 
 
   modules.services.wireguard-server = {
-    enable = true;
+    enable = false;
     privateKeySecret = secrets.king.wireguardPrivateKey;
     subnet = "10.67.67";
     interface = "wg0";
@@ -28,8 +28,8 @@ in {
   };
 
   networking.nftables.enable = true;
-  networking.firewall.extraForwardRules = ''
-     iifname "wg0" oifname "${config.my.networking.wiredInterface}" accept
-     iifname "${config.my.networking.wiredInterface}" oifname "wg0" ct state established,related accept
-   '';
+  # networking.firewall.extraForwardRules = ''
+  #    iifname "wg0" oifname "${config.my.networking.wiredInterface}" accept
+  #    iifname "${config.my.networking.wiredInterface}" oifname "wg0" ct state established,related accept
+  #  '';
 }

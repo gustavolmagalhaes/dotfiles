@@ -8,6 +8,7 @@ lib.my.mkModule { inherit config; } "de.niri" "Niri Window Manager" {
     xwayland-satellite
   ];
 
+
   hm.dconf.settings = {
     "org/gnome/desktop/interface" = {
       # Set dark mode on apps that read dconf
@@ -20,6 +21,7 @@ lib.my.mkModule { inherit config; } "de.niri" "Niri Window Manager" {
     MOZ_ENABLE_WAYLAND = "1";
     BROWSER = "zen";
   };
+
 
   hm.xdg.configFile."niri/config.kdl".source = import (configDir + /niri/niri_config.nix) { inherit lib pkgs config; };
 }

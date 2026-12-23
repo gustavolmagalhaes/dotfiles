@@ -27,6 +27,7 @@ in {
         prefetching=true;
       };
       customDNS.mapping = {
+        "viper.lan" = homelab.viper;
         "lan" = homelab.queen;
       };
     };

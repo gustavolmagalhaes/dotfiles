@@ -11,8 +11,4 @@ lib.my.mkModule { inherit config; } "hardware.bluetooth" "Bluetooth pretty self 
     bluetui
   ];
 
-  # Preserve paired devices across reboots (on root-on-tmpfs systems)
-  # modules.impermanence.directories = [
-  #   "/var/lib/bluetooth"
-  # ];
 }

@@ -9,15 +9,32 @@
     server.static_ip
     server.shell
 
-    # Shell
     services.ssh
+    services.triatlo-app
   ];
 
-  age.secrets.tunnelCredentials.file = secrets.ten.tunnelCredentials;
 
-  modules.services.cloudflared = {
-    enable = true;
-    credentialsFile = config.age.secrets.tunnelCredentials.path;
+  networking.nftables.enable = true;
+
+  modules = {
+    networking.nebula = {
+      enable = true;
+      firewall.inbound = [
+        { port = 443; proto = "tcp"; groups = [lib.my.nebula.adminGroup]; }
+        { port = 53; proto= "udp"; host = "any"; }
+        { port = 22; proto = "tcp"; groups = [ lib.my.nebula.adminGroup ]; }
+      ];
+      firewall.allowPinging = true;
+    };
+    services = {
+      monica.enable = true;
+    };
+    security = {
+      acme = {
+        enable = true;
+        hostDomain = "${config.networking.hostName}.${lib.my.homelabDomain}";
+      };
+    };
   };
 
   my.networking.wiredInterface = "ens18";

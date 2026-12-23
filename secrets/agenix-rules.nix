@@ -7,6 +7,7 @@ let
   host_ten = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDsJWALeAxvMKnWognYD72W3OMnjOi3QJHu7NxVlKbGy root@ten";
   host_king = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHruib6bDBrELCUfrIuf9Fs4leLh5tWvc7pFiWn/Mar0 root@king";
   host_queen = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII2CRxh74mUBX91H4RGGC6Cl/Ys9WVU0FwEet9S02NK7 root@queen";
+  host_jack1 = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILxkI32NOtgvhpazE9C1ikdDCR4f8lD0AG4aKBJ310nt root@jack1";
 
   backup = "age1qsdc0wv3ly375ezlxqz8qxltutwdq6eakpwv9wzrrvhvnul7d30sum9vz4";
 
@@ -14,7 +15,7 @@ let
     ace
   ];
 
-  systems = [ host_ace host_ten ];
+  systems = [ host_ace host_ten host_jack1 host_king ];
 
   mkSystem =
     dir: publicKeys: files:
@@ -46,22 +47,43 @@ mkSecrets [
     "istCalendarEnv"
     "istSecretsEnv"
     "wireguardPrivateKey"
+
+    "nebulaCert"
+    "nebulaKey"
   ])
 
   (mkSystem null usersAndSystems [
     "homelabSshKey"
+    "nebulaCA"
+    "cloudflareDDNSToken"
+  ])
+
+  (mkSystem "jack1" [ host_jack1 ace ] [
+    "nebulaCert"
+    "nebulaKey"
   ])
 
   (mkSystem "ten" usersAndSystems [
+    "nebulaCert"
+    "nebulaKey"
     "tunnelCredentials"
+    "monicaAppKey"
+
+    # temp
+    "admidioEnv"
+    "triatloEnv"
+    "githubAccessSshKey"
+    "githubAccessKey"
   ])
 
   (mkSystem "king" [ host_king ace ] [
+    "nebulaCert"
+    "nebulaKey"
     "wireguardPrivateKey"
   ])
 
   (mkSystem "queen" [ host_queen ace ] [
-
+    "iot"
   ])
 ] // {
   "baikal_password.age".publicKeys = usersAndSystems;

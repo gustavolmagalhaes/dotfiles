@@ -23,18 +23,14 @@
     dev.enable = true;
     de.enable = true;
     apps = {
+      enable = true;
+      steam.enable = false;
+
       browsers.enable = true;
+
       utils.enable = true;
-
-
       utils.khal.enable = false;
       utils.chroncal.enable = true;
-      spicetify.enable = true;
-      zapfast.enable = true;
-      prismlauncher.enable = true;
-      alacritty.enable = true;
-
-      musescore.enable = true;
     };
     security = {
       secureboot.enable = true;
@@ -42,13 +38,18 @@
         enable = true;
         ir_camera_path = "/dev/video2";
       };
-      enable = true;
+      agenix.enable = true;
+      fingerprint.enable = true;
     };
     networking = {
       ist.enable = true;
       homelab.enable = true;
+      nebula = {
+        enable= true;
+        isLighthouse = false;
+      };
       wireguard = {
-        enable = true;
+        enable = true; #temp
         interfaces.wg0 = {
           ips = [ "10.67.67.67/24" ];
           privateKeySecret = secrets.ace.wireguardPrivateKey;

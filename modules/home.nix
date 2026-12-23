@@ -60,6 +60,7 @@ in
         extraGroups = [
           "networkmanager"
           "wheel"
+          "dialout"
         ];
         hashedPassword = "$y$j9T$xreN9M6KpS2jamDH.0tPn/$i0TWZqX0OZt5j7A0.TOeSfTol6SmNut6gq2b3VMkyXD";
       };

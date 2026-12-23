@@ -20,4 +20,7 @@
  - [ ] https://github.com/ang3lo-azevedo/dotfiles/blob/d3c4ae3579cc0a126ec32565de00fbba398a7ed3/modules/home-manager/utilities/auteticacaogovpt.nix
  - [ ] qalculate
  - [ ] direnv
+ - [ ] regreet
+ - [ ] networkmanager_dmenu
+ - [ ] superfile
  - [x] timewarrior (diogotcorreia's waybar)

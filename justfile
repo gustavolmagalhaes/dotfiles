@@ -1,25 +1,27 @@
 # Default SSH key decrypted by agenix and target SSH user
 ssh_key := "/run/agenix/homelabSshKey"
 ssh_opts := "-i " + ssh_key + " -o IdentitiesOnly=yes"
-servers := "ten king queen"
+servers := "ten king queen jack1"
 
 # List available recipes
 default:
     @just --list
 
 # Deploy to a target host (builds on the target server and pulls from cache.nixos.org)
-deploy host user="gus":
+deploy host user="gus" ip=host:
     NIX_SSHOPTS="{{ssh_opts}}" \
     nixos-rebuild switch --flake .#{{host}} \
-      --target-host {{user}}@{{host}} \
-      --build-host {{user}}@{{host}} \
+      --target-host {{user}}@{{ip}} \
+      --build-host {{user}}@{{ip}} \
       --use-substitutes \
       --ask-sudo-password \
       --sudo
 
 anywhere host ip:
-    nix run github:nix-community/nixos-anywhere -- \
+    nix run --refresh github:nix-community/nixos-anywhere -- \
+      --debug \
       --flake .#{{host}} \
+      --ssh-option IdentityFile=/home/gus/homelab \
       --phases disko,install,reboot \
       --target-host root@{{ip}}
 
@@ -55,6 +57,10 @@ reboot-all user="gus":
 
 build-lxc host:
     nix build .#nixosConfigurations.{{host}}.config.system.build.tarball
+    ## TODO: copy to remote host
+
+build-iso host:
+    nix build .#nixosConfigurations.{{host}}.config.system.build.isoImage
 
 # Update flake.lock inputs
 update:

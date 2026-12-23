@@ -12,5 +12,6 @@
     usbutils
     zed-editor
     just
+    libqalculate
   ];
 }
