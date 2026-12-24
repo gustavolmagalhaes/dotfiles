@@ -44,13 +44,7 @@
   rclone = "${pkgs.rclone}/bin/rclone";
   restic = lib.getExe pkgs.restic;
 
-  nebulaInterface =
-    if config.modules.networking.nebula.enable then
-      config.modules.networking.nebula.nebulaInterface
-    else
-      null;
-
-in lib.my.mkModule { inherit config; } "services.restic-server" "" {
+in lib.my.mkModule { inherit config; } "services.restic-server" "append-only restic repositories over SSH" {
 
   extraOptions = {
     dataDir = mkOption {
@@ -60,9 +54,19 @@ in lib.my.mkModule { inherit config; } "services.restic-server" "" {
     clients = mkOption {
       type = types.attrsOf (types.submodule clientOptions);
       default = { };
-      description = "Clients allowed to back up. Each gets its own repository directory and key.";
+      description = ''
+        Clients allowed to back up. Each gets its own repository directory and key.
+        Names must match the client's nebula host name.
+      '';
     };
   };
+
+  # Let clients reach sshd over nebula; the key's forced command limits what they can do.
+  modules.networking.nebula.firewall.inbound = map (name: {
+    port = lib.my.ports.ssh;
+    proto = "tcp";
+    host = name;
+  }) (lib.attrNames cfg.clients);
 
   users.users.restic = {
     isSystemUser = true;
@@ -84,11 +88,20 @@ in lib.my.mkModule { inherit config; } "services.restic-server" "" {
   systemd.services = mapAttrs' (name: c:
     nameValuePair "restic-prune-${name}" {
       description = "Prune restic repository for ${name}";
+      # The repository only exists after the client's first backup.
+      unitConfig.ConditionPathExists = "${repoPath name}/config";
       serviceConfig = {
         Type = "oneshot";
         User = "restic";
         Group = "restic";
-        Environment = [ "RESTIC_PASSWORD_FILE=${c.prune.passwordFile}" ];
+        CacheDirectory = "restic-prune-${name}";
+        CacheDirectoryMode = "0700";
+        Environment = [
+          "RESTIC_PASSWORD_FILE=${c.prune.passwordFile}"
+          "RESTIC_CACHE_DIR=/var/cache/restic-prune-${name}"
+        ];
+        # Clears only stale locks, left behind by interrupted backups.
+        ExecStartPre = utils.escapeSystemdExecArgs [ restic "-r" (repoPath name) "unlock" ];
         ExecStart = utils.escapeSystemdExecArgs (
           [ restic "-r" (repoPath name) "forget" "--prune" "--group-by" "host,tags" ]
           ++ c.prune.keepOpts
