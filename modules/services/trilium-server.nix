@@ -19,7 +19,8 @@ in lib.my.mkModule { inherit config; } "services.trilium-server" "" {
     enable = true;
     inherit port;
 
-    package = inputs.trilium-server.packages.x86_64-linux.server;
+    # package = inputs.trilium-notes.packages.x86_64-linux.server;
+    # sooo buggy omg
 
     # Optional; these are the defaults
     host = "127.0.0.1";
