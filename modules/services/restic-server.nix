@@ -46,7 +46,7 @@
 
   nebulaInterface =
     if config.modules.networking.nebula.enable then
-      config.modules.networking.nebula.nebulaInterface
+      config.modules.networking.nebula.interfaceName
     else
       null;
 

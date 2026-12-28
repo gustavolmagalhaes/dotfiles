@@ -8,6 +8,7 @@
  - [ ] change behavior??
  - [x] fix agenix and ikhal
  - [ ] setup wireguard
+ - [ ] change acme to allow multiple base addresses for each host
  - [x] setup audio (speaker not working)
  - [x] Change zen to be dark mode
  - [ ] configure zen declaratively [](https://github.com/afsc19/nixos-config/blob/56b55615967e0728fd7f98f722e6fbcc3b151166/modules/graphical/browser/zen.nix)

@@ -6,6 +6,7 @@ let
   host_ace = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPLW+ouf9A/n/q+w0E2jAOaSzTmwhloO/LhP8pG6AOIN root@ace";
   host_ten = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDsJWALeAxvMKnWognYD72W3OMnjOi3QJHu7NxVlKbGy root@ten";
   host_king = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHruib6bDBrELCUfrIuf9Fs4leLh5tWvc7pFiWn/Mar0 root@king";
+  host_four = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJW32Fx1UzEqmBwbO5nH4wesXEYZrGOt7OQmnlpo2rm3 root@four";
   host_queen = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII2CRxh74mUBX91H4RGGC6Cl/Ys9WVU0FwEet9S02NK7 root@queen";
   host_jack1 = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILxkI32NOtgvhpazE9C1ikdDCR4f8lD0AG4aKBJ310nt root@jack1";
 
@@ -15,7 +16,7 @@ let
     ace
   ];
 
-  systems = [ host_ace host_ten host_jack1 host_king ];
+  systems = [ host_ace host_ten host_jack1 host_king host_four ];
 
   mkSystem =
     dir: publicKeys: files:
@@ -70,7 +71,6 @@ mkSecrets [
     "monicaAppKey"
 
     # temp
-    "admidioEnv"
     "triatloEnv"
     "githubAccessSshKey"
     "githubAccessKey"
@@ -79,7 +79,13 @@ mkSecrets [
   (mkSystem "king" [ host_king ace ] [
     "nebulaCert"
     "nebulaKey"
-    "wireguardPrivateKey"
+    # "wireguardPrivateKey"
+  ])
+
+  (mkSystem "four" [ host_four ace ] [
+    "nebulaCert"
+    "nebulaKey"
+    "wifiPassword"
   ])
 
   (mkSystem "queen" [ host_queen ace ] [

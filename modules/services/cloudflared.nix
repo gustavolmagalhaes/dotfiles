@@ -9,7 +9,6 @@ in lib.my.mkModule { inherit config; } "services.cloudflared" "Cloudflare Tunnel
   extraOptions = {
     credentialsFile = mkOption {
       type = types.path;
-      default = '''';
       description = ''
         Path to the tunnel credentials JSON file.
 

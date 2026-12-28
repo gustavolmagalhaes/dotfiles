@@ -4,5 +4,6 @@ lib.my.mkModule { inherit config; } "apps.ai" "ai i guess" {
     environment.systemPackages = [
       pkgs.llama-cpp-vulkan
       pkgs.vulkan-tools
+      pkgs.unstable.claude-code
     ];
 }

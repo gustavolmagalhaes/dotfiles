@@ -10,7 +10,6 @@
     btop
     pciutils
     usbutils
-    zed-editor
     just
     libqalculate
   ];

@@ -11,6 +11,15 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    trilium-notes = {
+      url = "github:TriliumNext/Trilium/v0.109.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    nixvim = {
+      url = "github:nix-community/nixvim/nixos-26.11";
+    };
+
     opengym = {
       # url = "github:DuarteSantos8/openGym?dir=contrib/nix";
       url = "git+file:///home/gus/Projects/openGym?dir=contrib/nix";
@@ -102,11 +111,6 @@
         agenix = inputs.agenix.packages.${system}.default;
         spicetify = inputs.spicetify-nix.legacyPackages.${system};
         chroncal = inputs.chroncal.packages.${system}.default;
-        gaze = inputs.gaze.packages.${system}.default (old: {
-          buildInputs = (old.buildInputs or []) ++ [
-            inputs.nixpkgs.legacyPackages.${system}.zstd
-          ];
-        });
         unstable = import inputs.nixpkgs-unstable {
           inherit system;
           config.allowUnfree = true;
@@ -114,7 +118,7 @@
       };
 
       overlays = (mkOverlays ./overlays) // {
-        extraPkgs = _self: _super: (extraPackages { system = system; });
+        extraPkgs = _self: _super: (extraPackages { system = _super.stdenv.hostPlatform.system; });
       } // {
 
       };
@@ -122,6 +126,7 @@
 
       nixosConfigurations = mkHosts ./hosts {
         inherit extraArgs overlays;
+        systems.four = "aarch64-linux";
         extraModules = [
           # inputs.home-manager.nixosModules.home-manager
           # {

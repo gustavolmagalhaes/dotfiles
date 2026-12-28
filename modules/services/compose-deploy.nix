@@ -24,6 +24,17 @@ lib.my.mkModule { inherit config; } "services.compose-deploy"
           default = null;
           description = "File holding a GitHub token, for https:// URLs.";
         };
+    postDeploy = mkOption {
+      type = types.lines;
+      default = "";
+      example = "compose exec -T web ./manage.py migrate";
+      description = ''
+        Shell script run as root from the repo checkout after each successful
+        deploy (new revision, or first run after boot, so keep it idempotent).
+        `compose` is podman-compose bound to this project. A failure fails the
+        unit but is not retried until the next deploy.
+      '';
+    };
   };
 
   assertions = [
@@ -49,6 +60,7 @@ lib.my.mkModule { inherit config; } "services.compose-deploy"
     after = [ "network-online.target" ];
     restartIfChanged = false; # don't kill itself during the rebuild
     path = [
+      pkgs.bash
       pkgs.git
       pkgs.openssh
       pkgs.podman-compose
@@ -86,10 +98,21 @@ lib.my.mkModule { inherit config; } "services.compose-deploy"
         exit 0
       fi
 
-      podman-compose -p app -f "$src"/${escapeShellArg cfg.file} ${envArg} \
-        up -d --build --force-recreate --remove-orphans
+      compose() {
+        podman-compose -p app -f "$src"/${escapeShellArg cfg.file} ${envArg} "$@"
+      }
 
+      compose up -d --build --force-recreate --remove-orphans
+
+      # Stamp first: a failing hook must not recreate the containers every interval.
       echo "$rev" > "$stamp"
+    '' + lib.optionalString (cfg.postDeploy != "") ''
+
+      echo "running postDeploy for $rev"
+      (
+      cd "$src"
+      ${cfg.postDeploy}
+      )
     '';
   };
 
@@ -98,7 +121,7 @@ lib.my.mkModule { inherit config; } "services.compose-deploy"
     timerConfig = {
       OnBootSec = "30s";
       OnUnitInactiveSec = cfg.interval;
-      AcurracySec = "1s";
+      AccuracySec = "1s";
     };
   };
 }

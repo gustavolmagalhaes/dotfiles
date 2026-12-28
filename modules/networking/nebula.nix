@@ -141,7 +141,7 @@ in lib.my.mkModule { inherit config; } moduleName "nebula ig" {
   services.cloudflare-dyndns = mkIf cfg.isLighthouse {
     enable = true;
     apiTokenFile = config.age.secrets.cloudflareDDNSToken.path;
-    domains = [ "world.${config.networking.hostName}.magellanwolf.win" ];
+    domains = [ "*.${config.networking.hostName}.magellanwolf.win" ];
     proxied = false;
     ipv6 = true;
     frequency = "*:0/5";
@@ -152,8 +152,8 @@ in lib.my.mkModule { inherit config; } moduleName "nebula ig" {
 
   networking.firewall.extraForwardRules = mkIf isExitNode (
       lib.concatMapStrings (cidr: ''
-        iifname "${cfg.nebulaInterface}" oifname "${config.my.networking.wiredInterface}" ip daddr ${cidr} accept
-        iifname "${config.my.networking.wiredInterface}" oifname "${cfg.nebulaInterface}" ip saddr ${cidr} ct state established,related accept
+        iifname "${cfg.interfaceName}" oifname "${config.my.networking.wiredInterface}" ip daddr ${cidr} accept
+        iifname "${config.my.networking.wiredInterface}" oifname "${cfg.interfaceName}" ip saddr ${cidr} ct state established,related accept
       '') servedRoutes
     );
 

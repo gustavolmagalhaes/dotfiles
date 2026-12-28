@@ -8,7 +8,7 @@
 let
   inherit (lib.my) listModulesRecursive' rakeLeaves rakeLeavesWithSuffix;
 
-  mkModule = { config }: name: description: content@{ imports ? [], extraOptions ? {}, ...}: #smart fix attribute set pattern matching
+  mkModule = { config }: name: description: content@{ imports ? [], extraOptions ? {}, metadata ? {},...}: #smart fix attribute set pattern matching
     let
       path = lib.splitString "." name;
       fullPath = [ "modules" ] ++ path;
@@ -16,7 +16,7 @@ let
       # Fetches the boolean state of the switch
       cfg = lib.getAttrFromPath fullPath config;
 
-      cleanContent = removeAttrs content [ "imports" "extraOptions" ];
+      cleanContent = removeAttrs content [ "imports" "extraOptions" "metadata" ];
     in {
       inherit imports;
 
@@ -26,7 +26,13 @@ let
       );
 
       # Automatically wraps your actual configuration in a mkIf block
-      config = lib.mkIf cfg.enable cleanContent;
+      config = lib.mkIf cfg.enable (lib.mkMerge [
+          cleanContent
+          # Forward metadata to the dashboard, keyed by the last part of the name
+          (lib.mkIf (metadata != { }) {
+            my.dashboard.${lib.last path} = metadata;
+          })
+        ]);
     };
 
   mkUmbrella = { config }: dir: name: description:

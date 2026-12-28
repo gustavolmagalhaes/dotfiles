@@ -1,19 +1,19 @@
-{ config, secrets, ... }: {
+{ config, secrets, lib, ... }: {
+
+  age.secrets.monicaEnv = {
+    file = secrets.ten.monicaAppKey;
+  };
 
   modules = {
-
-    security.acme = {
+    services.oci-monica = {
       enable = true;
-      hostDomain = "${config.networking.hostName}.magellanwolf.win";
-    };
-
-    service.oci-monica = {
-      enable = true;
-      version = "6.0.0-preview.3";
+      version = "latest-apache";
       hostname = "monica.${config.modules.security.acme.hostDomain}";
-      envFile = secrets.ten.monicaAppKey;
+      envFile = config.age.secrets.monicaEnv.path;
+      port = lib.my.ports.monica;
+      nginx.enable = true;
+      listenAddress = "127.0.0.1";
     };
-
   };
 
 }

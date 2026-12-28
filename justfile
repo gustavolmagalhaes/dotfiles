@@ -34,12 +34,18 @@ test host user="gus":
       --use-substitutes \
       --sudo
 
-# Build locally on your workstation and push to a trusted host
-deploy-local-build host user="gus":
+# Build locally on your workstation and push to a trusted host.
+# Hosts outside the LAN (e.g. four, in colocation) are reached over nebula: pass the nebula ip.
+deploy-local-build host user="gus" ip=host:
     NIX_SSHOPTS="{{ssh_opts}}" \
     nixos-rebuild switch --flake .#{{host}} \
-      --target-host {{user}}@{{host}} \
+      --target-host {{user}}@{{ip}} \
+      --use-substitutes \
+      --ask-sudo-password \
       --sudo
+
+# Deploy to four (Raspberry Pi 4, 2GB): build on this machine (aarch64 via binfmt), push over nebula
+deploy-four user="gus": (deploy-local-build "four" user "10.67.67.4")
 
 # Deploy sequentially to all configured LAN servers
 deploy-all user="gus":

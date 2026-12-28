@@ -4,7 +4,7 @@ lib.my.mkModule { inherit config; } "apps.zathura" "Zathura PDF Viewer" {
     enable = true;
     options = {
       selection-clipboard = "clipboard";
-      recolor = "true"; # open documents with inverted colors by default
+      recolor = "false"; # open documents with their original colors by default
       sandbox = "none"; # fix links not opening on browser
     };
   };

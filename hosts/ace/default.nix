@@ -26,6 +26,9 @@
   # boot.loader.efi.canTouchEfiVariables = true;
   #
 
+  # Build aarch64 images (e.g. hosts/four SD image) here through QEMU user emulation
+  boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
+
   # Networking
   networking.networkmanager.enable = true;
 
@@ -54,10 +57,6 @@
 
   # Monitors
   my.config = {
-    security = {
-      ir_camera_path = "/dev/video2";
-    };
-
     graphical.monitors = [
       {
         name = "eDP-1"; # 1920x1200

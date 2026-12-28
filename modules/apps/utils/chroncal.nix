@@ -11,7 +11,7 @@
             # shellcheck disable=SC1090
             . "$secrets"
 
-            if ! chroncal acc if ! chroncal account list | grep -qF "${calendarAccountName}"; then
+            if ! chroncal account list | grep -qF "${calendarAccountName}"; then
                 CHRONCAL_PASSWORD="$CALDAV_PASSWORD" chroncal account add "${calendarAccountName}" \
                     --server "$CALDAV_URL" --username "$CALDAV_USER" --auth basic
             fi

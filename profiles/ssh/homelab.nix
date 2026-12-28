@@ -1,5 +1,8 @@
 {secrets, config,...}:{
-  age.secrets.homelabSshKey.file = secrets.homelabSshKey;
+  age.secrets.homelabSshKey = {
+    file = secrets.homelabSshKey;
+    owner = "gus";
+  };
 
   modules.shell = {
     ssh = {

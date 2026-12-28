@@ -1,12 +1,16 @@
 {...}: let
-  nebulaIps = {
+  nebulaHosts = {
     jack1 = "10.67.67.1";
     king = "10.67.67.2";
+    four = "10.67.67.4";
     ten = "10.67.67.10";
   };
+  publicDomain = "magellanwolf.win";
+
 in {
   email = "g.lobomagalhaes@gmail.com";
-  homelabDomain = "homelab.magellanwolf.win";
+  inherit publicDomain;
+  homelabDomain = "homelab.${publicDomain}";
 
 
   homelab = {
@@ -23,10 +27,11 @@ in {
     adminGroup = "gus";
     subnet = "10.67.67.0/24";
 
-    hosts = nebulaIps;
+    hosts = nebulaHosts;
 
     lighthouses = {
-      ${nebulaIps.jack1} = [ "world.jack1.magellanwolf.win:4242" ];
+      ${nebulaHosts.jack1} = [ "world.jack1.${publicDomain}:4242" ];
+      ${nebulaHosts.king} = [ "world.king.${publicDomain}:4242"];
     };
 
     unsafeRoutes = {

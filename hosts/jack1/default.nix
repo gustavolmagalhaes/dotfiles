@@ -9,6 +9,8 @@
 
     server.shell
 
+    security.fail2ban
+
     # Ssh
     services.ssh
   ];
@@ -17,14 +19,32 @@
   boot.loader.efi.canTouchEfiVariables = true;
 
   modules = {
+    security = {
+      acme = {
+        enable = true;
+        hostDomain = "jack1.${lib.my.publicDomain}";
+      };
+    };
     networking = {
       nebula = {
         enable = true;
         isLighthouse = true;
         firewall.allowPinging = true;
         firewall.inbound = [
-          { port = "22"; proto = "tcp"; group = "gus";}
+          { port = 22; proto = "tcp"; group = "gus";}
         ];
+      };
+
+      proxy = {
+        enable = true;
+        sites = [
+           {
+             domain = "monica.jack1.magellanwolf.win";
+             upstream = "https://monica.ten.homelab.magellanwolf.win";
+             paths = [ "/mcp" ];
+             allowedIPs = [ "160.79.104.0/21" "153.61.208.0/20" "77.54.159.178/32" ];
+           }
+         ];
       };
     };
   };

@@ -20,6 +20,7 @@
   modules = {
     networking.nebula = {
       enable = true;
+      isLighthouse = true;
       firewall.inbound = [
         { port = 53; proto= "udp"; host = "any"; }
         { port = 22; proto = "tcp"; groups = [ lib.my.nebula.adminGroup ]; }

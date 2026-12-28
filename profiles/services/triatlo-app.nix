@@ -16,6 +16,7 @@
         file = "compose.yaml";
         envFile = config.age.secrets.triatloEnv.path;
         sshKey = config.age.secrets.githubKey.path;
+        postDeploy = ''echo SIM | DOCKER=podman bash atualizar-base-dados.sh'';
       };
 
       cloudflared = {

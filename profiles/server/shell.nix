@@ -1,5 +1,6 @@
-{ ... }:
+{ profiles, ... }:
 {
+  imports = [ profiles.nvim.server ];
 
   programs.zsh = {
     enable = true;
